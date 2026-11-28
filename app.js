@@ -83,7 +83,8 @@
   // ---------- 네이버 지도 (현재 지도) ----------
   // 네이버 지도는 공식 API로 별도 화면에 띄우고, 다른 자료를 그 위에 겹치지 않는다.
   var nv = { map: null, ready: false, failed: false, me: null, acc: null, label: null };
-  var naverEl = document.getElementById('naverMap');
+  var naverEl = document.getElementById('naverWrap');      // 보이기·숨기기, 크기
+  var naverMapEl = document.getElementById('naverMap');    // 네이버 지도를 만드는 칸
 
   function usingNaver() { return !!(current && current.def.type === 'naver' && nv.ready); }
   function getView() {
@@ -150,7 +151,7 @@
       // 네이버 지도는 크기가 0인(숨긴) 칸에 만들면 그려지지 않으므로, 보여 줄 때는 먼저 칸을 연다
       var showNow = current && current.def.type === 'naver';
       if (showNow) naverEl.hidden = false;
-      nv.map = new naver.maps.Map(naverEl, {
+      nv.map = new naver.maps.Map(naverMapEl, {
         center: new naver.maps.LatLng(v.center.lat, v.center.lng),
         zoom: Math.round(v.zoom),
         minZoom: 11, maxZoom: 19,

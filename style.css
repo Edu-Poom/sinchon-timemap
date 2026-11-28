@@ -15,7 +15,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #e9ecef; col
   font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent; }
 #map { position: fixed; inset: 0; z-index: 0; background: #e9ecef; }
-#naverMap { position: fixed; top: 0; left: 0; right: 0; bottom: calc(29px + var(--safe-bottom)); z-index: 1; background: #e9ecef; }
+/* 네이버 지도는 지도 칸에 position:relative를 직접 넣으므로, 고정 배치는 바깥 칸이 맡는다 */
+#naverWrap { position: fixed; top: 0; left: 0; right: 0; bottom: calc(29px + var(--safe-bottom)); z-index: 1; background: #e9ecef; }
+#naverMap { width: 100%; height: 100%; }
 
 /* 상단 */
 .top { position: fixed; top: calc(10px + var(--safe-top)); left: 12px; right: 12px; z-index: 1000; pointer-events: none; }

@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#1f3a5f">
   <title>신촌 시간지도</title>
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div id="map" aria-label="지도"></div>
-  <div id="naverMap" aria-label="네이버 지도" hidden></div>
+  <div id="naverWrap" hidden><div id="naverMap" aria-label="네이버 지도"></div></div>
 
   <header class="top">
     <form class="search" id="searchForm" role="search" autocomplete="off">
@@ -44,10 +44,10 @@
   <footer id="sourceBar" class="source-bar"></footer>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="vector-map.js"></script>
-  <script src="config.js"></script>
-  <script src="data/layers.js"></script>
-  <script src="data/places.js"></script>
-  <script src="app.js"></script>
+  <script src="vector-map.js?v=3"></script>
+  <script src="config.js?v=3"></script>
+  <script src="data/layers.js?v=3"></script>
+  <script src="data/places.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
