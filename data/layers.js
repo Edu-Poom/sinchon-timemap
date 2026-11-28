@@ -54,33 +54,35 @@ window.TIMEMAP_LAYERS = [
     attributionHtml: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors (ODbL)'
   },
   {
-    // 실제 2000년경 지도가 아니라, 전환 UI 확인용으로 브라우저에서 그리는 격자 타일.
-    id: 'test-map-2000',
+    // 국토지리정보원 1:5,000 지형도 「서울(078)」 NJ52-9-11-078
+    // 1997년 항공사진 촬영 · 1998년 현지조사 · 2001년 편집 · 2002년 인쇄. 공공누리 제1유형(출처표시).
+    // 도곽 네 모서리(한국측지계 경위도)로 위치를 맞춘 뒤 WGS84로 변환해 타일로 만들었다.
+    id: 'topo-2001',
     kind: 'oldmap',
-    test: true,
-    year: 2000,
-    label: '2000년경 · 지도',
-    short: '2000 테스트',
-    badge: '테스트용 자료 · 실제 2000년경 지도가 아니에요',
-    type: 'test',
-    palette: { bg: '#f0e9da', grid: 'rgba(110,90,50,.30)', text: 'rgba(100,80,40,.85)' },
-    bounds: [[37.5480, 126.9250], [37.5680, 126.9500]],
-    source: '테스트용 자료 (2000년경 지도 자리 표시용, 실제 지도 아님)',
-    attributionHtml: ''
+    year: 2001,
+    label: '2001 · 지형도',
+    short: '2001 지도',
+    type: 'tile',
+    url: 'tiles/topo2001/{z}/{x}/{y}.webp',
+    minZoom: 14, maxNativeZoom: 18,
+    bounds: [[37.552798, 126.922905], [37.577795, 126.947903]],
+    source: '국토지리정보원 1:5,000 지형도 서울(078) · 2001년 편집(1997년 촬영)',
+    attributionHtml: '출처: <a href="https://map.ngii.go.kr" target="_blank" rel="noopener">국토지리정보원</a> (공공누리 제1유형)'
   },
   {
-    // 실제 1990년경 지도가 아니라, 전환 UI 확인용으로 브라우저에서 그리는 격자 타일.
-    id: 'test-map-1990',
+    // 국토지리정보원 1:25,000 지형도 「서울」 NJ52-9-11-4
+    // 1985년 항공사진 촬영 · 1986년 편집 · 1990년 10월 인쇄. 공공누리 제1유형(출처표시).
+    // 앱 범위를 포함하는 신촌 주변만 타일로 만들었다.
+    id: 'topo-1986',
     kind: 'oldmap',
-    test: true,
-    year: 1990,
-    label: '1990년경 · 지도',
-    short: '1990 테스트',
-    badge: '테스트용 자료 · 실제 1990년경 지도가 아니에요',
-    type: 'test',
-    palette: { bg: '#e9dcc2', grid: 'rgba(120,80,30,.35)', text: 'rgba(110,70,20,.85)' },
-    bounds: [[37.5480, 126.9250], [37.5680, 126.9500]],
-    source: '테스트용 자료 (1990년경 지도 자리 표시용, 실제 지도 아님)',
-    attributionHtml: ''
+    year: 1986,
+    label: '1986 · 지형도',
+    short: '1986 지도',
+    type: 'tile',
+    url: 'tiles/topo1986/{z}/{x}/{y}.webp',
+    minZoom: 12, maxNativeZoom: 17,
+    bounds: [[37.54, 126.915], [37.58, 126.962]],
+    source: '국토지리정보원 1:25,000 지형도 서울 · 1986년 편집(1985년 촬영, 1990년 인쇄)',
+    attributionHtml: '출처: <a href="https://map.ngii.go.kr" target="_blank" rel="noopener">국토지리정보원</a> (공공누리 제1유형)'
   }
 ];
