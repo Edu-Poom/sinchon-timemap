@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>신촌 시간지도</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map" aria-label="지도"></div>
+  <div id="naverMap" aria-label="네이버 지도" hidden></div>
+
+  <header class="top">
+    <form class="search" id="searchForm" role="search" autocomplete="off">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="searchInput" type="search" placeholder="장소 검색" aria-label="장소 검색" enterkeyhint="search">
+      <button type="button" id="searchClear" class="search-clear" aria-label="검색어 지우기" hidden>×</button>
+    </form>
+    <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+
+    <div class="era">
+      <button type="button" id="eraButton" class="era-button" aria-haspopup="listbox" aria-expanded="false">
+        <span id="eraLabel">현재</span> <span aria-hidden="true">▾</span>
+      </button>
+      <ul id="eraMenu" class="era-menu" role="listbox" hidden></ul>
+    </div>
+  </header>
+
+  <div id="testBadge" class="test-badge" hidden>테스트용 자료 · 실제 옛 자료가 아니에요</div>
+
+  <div id="noData" class="no-data" role="status" hidden>
+    <p>이 위치의 자료가 없어요</p>
+    <button type="button" id="backToCurrent">현재 지도로 보기</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <button type="button" id="locateButton" class="locate" aria-label="현재 위치로 이동">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8" fill="none"/></svg>
+  </button>
+
+  <footer id="sourceBar" class="source-bar"></footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vector-map.js"></script>
+  <script src="config.js"></script>
+  <script src="data/layers.js"></script>
+  <script src="data/places.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
