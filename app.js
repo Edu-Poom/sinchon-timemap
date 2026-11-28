@@ -116,7 +116,7 @@
     if (def.type === 'naver' && nv.ready) {
       hideLeafletBase();
       naverEl.hidden = false;
-      nv.map.refresh && nv.map.refresh();
+      fitNaver();
       if (prev) setView(prev.center, prev.zoom);
     } else {
       naverEl.hidden = true;
@@ -147,6 +147,9 @@
       clearTimeout(timer);
       if (nv.failed || !window.naver || !naver.maps) { naverFailed('load'); return; }
       var v = getView();
+      // 네이버 지도는 크기가 0인(숨긴) 칸에 만들면 그려지지 않으므로, 보여 줄 때는 먼저 칸을 연다
+      var showNow = current && current.def.type === 'naver';
+      if (showNow) naverEl.hidden = false;
       nv.map = new naver.maps.Map(naverEl, {
         center: new naver.maps.LatLng(v.center.lat, v.center.lng),
         zoom: Math.round(v.zoom),
@@ -157,14 +160,23 @@
       nv.ready = true;
       syncNaverOverlays();
       // 아직 '현재 지도'를 보고 있으면 네이버 지도로 바꿔 보여 준다
-      if (current && current.def.type === 'naver') {
+      if (showNow) {
         hideLeafletBase();
-        naverEl.hidden = false;
+        fitNaver();
         renderSource();
       }
     };
     document.head.appendChild(s);
   }
+
+  // 칸 크기에 맞춰 네이버 지도를 다시 그린다
+  function fitNaver() {
+    if (!nv.map || naverEl.hidden) return;
+    var w = naverEl.clientWidth, h = naverEl.clientHeight;
+    if (w && h && naver.maps.Size) nv.map.setSize(new naver.maps.Size(w, h));
+    else if (nv.map.refresh) nv.map.refresh();
+  }
+  window.addEventListener('resize', fitNaver);
 
   function naverFailed(reason) {
     if (nv.failed) return;
